@@ -512,10 +512,16 @@ fn run() -> Result<()> {
         .include_mode(include_mode)
         .color_scheme(color_scheme)
         .build();
-    printer.display_offset(skip_offset + display_offset);
+    printer.display_offset(combined_display_offset(skip_offset, display_offset)?);
     printer.print_all(&mut reader).map_err(|e| anyhow!(e))?;
 
     Ok(())
+}
+
+fn combined_display_offset(skip_offset: u64, display_offset: u64) -> Result<u64> {
+    skip_offset
+        .checked_add(display_offset)
+        .context("The combined --skip and --display-offset values exceed the maximum byte offset.")
 }
 
 fn main() {
