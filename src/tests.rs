@@ -1,6 +1,20 @@
 use super::*;
 
 #[test]
+fn combined_display_offset_accepts_largest_valid_sum() {
+    assert_eq!(combined_display_offset(u64::MAX - 1, 1).unwrap(), u64::MAX);
+}
+
+#[test]
+fn combined_display_offset_reports_overflow() {
+    let err = combined_display_offset(u64::MAX - 1, 2).unwrap_err();
+    assert_eq!(
+        err.to_string(),
+        "The combined --skip and --display-offset values exceed the maximum byte offset."
+    );
+}
+
+#[test]
 fn unit_multipliers() {
     use Unit::*;
     assert_eq!(Kilobyte.get_multiplier(), 1000 * Byte.get_multiplier());
